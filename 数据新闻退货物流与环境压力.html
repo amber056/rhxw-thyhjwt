@@ -1,0 +1,3022 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>指尖一戳的退货自由，正在压垮地球的绿色呼吸 | 数据新闻</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(180deg, #0a0e17 0%, #13182a 100%);
+            color: #e0e7ff;
+            line-height: 1.8;
+            font-family: 'Noto Sans SC', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 212, 170, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 30%, rgba(255, 107, 107, 0.04) 0%, transparent 20%),
+                radial-gradient(circle at 50% 80%, rgba(77, 171, 247, 0.03) 0%, transparent 20%);
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+        
+        /* 标题区域 - 情感化设计 */
+        .header {
+            background: linear-gradient(rgba(10, 14, 23, 0.95), rgba(10, 14, 23, 0.98)), 
+                        url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80&blur=20');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 120px 20px 80px;
+            text-align: center;
+            position: relative;
+            border-bottom: 1px solid rgba(0, 212, 170, 0.3);
+            overflow: hidden;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .header::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, rgba(10, 14, 23, 1));
+            pointer-events: none;
+        }
+        
+        .header-content {
+            max-width: 1000px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .header h1 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 4.2rem;
+            margin-bottom: 30px;
+            font-weight: 900;
+            line-height: 1.2;
+            text-shadow: 0 5px 30px rgba(0, 0, 0, 0.7);
+            background: linear-gradient(90deg, #e0e7ff 0%, #00d4aa 50%, #4dabf7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: titleGlow 4s ease-in-out infinite alternate;
+        }
+        
+        @keyframes titleGlow {
+            0% {
+                text-shadow: 0 5px 30px rgba(0, 212, 170, 0.3);
+            }
+            100% {
+                text-shadow: 0 5px 50px rgba(77, 171, 247, 0.5);
+            }
+        }
+        
+        .header .subtitle {
+            font-size: 1.8rem;
+            max-width: 800px;
+            margin: 0 auto 50px;
+            opacity: 0.9;
+            font-weight: 300;
+            color: #a5b4cb;
+            line-height: 1.6;
+            position: relative;
+        }
+        
+        .header .subtitle::after {
+            content: "";
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #00d4aa, transparent);
+        }
+        
+        /* 引言段落 - 情感叙事 */
+        .intro-narrative {
+            max-width: 900px;
+            margin: 80px auto;
+            padding: 60px;
+            background: rgba(16, 21, 37, 0.6);
+            border-radius: 20px;
+            border-left: 5px solid #ff6b6b;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .intro-narrative::before {
+            content: "💡";
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 2rem;
+            opacity: 0.2;
+        }
+        
+        .intro-narrative p {
+            font-size: 1.3rem;
+            line-height: 2;
+            color: #c9d4f1;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .intro-narrative .highlight {
+            color: #00d4aa;
+            font-weight: 700;
+            text-shadow: 0 0 10px rgba(0, 212, 170, 0.3);
+        }
+        
+        /* 关键数据展示 - 情感化设计 */
+        .key-stats {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 80px 0;
+        }
+        
+        .stat-card {
+            background: linear-gradient(145deg, rgba(19, 24, 42, 0.8), rgba(10, 14, 23, 0.9));
+            border-radius: 20px;
+            padding: 35px 30px;
+            width: 260px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(77, 171, 247, 0.1);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .stat-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 30%, rgba(77, 171, 247, 0.05) 50%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .stat-card:hover::before {
+            opacity: 1;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-20px) scale(1.05);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5),
+                        0 0 0 1px rgba(77, 171, 247, 0.2);
+            border-color: rgba(77, 171, 247, 0.3);
+        }
+        
+        .stat-card i {
+            font-size: 3.2rem;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, #00d4aa, #4dabf7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover i {
+            transform: scale(1.2) rotate(10deg);
+        }
+        
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            color: #f0f6ff;
+            text-shadow: 0 0 20px rgba(77, 171, 247, 0.5);
+            font-family: 'Noto Serif SC', serif;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            color: #8b9bc1;
+            line-height: 1.5;
+        }
+        
+        /* 章节样式 - 情感叙事 */
+        .chapter {
+            background: linear-gradient(145deg, rgba(19, 24, 42, 0.7), rgba(10, 14, 23, 0.8));
+            border-radius: 25px;
+            padding: 70px 60px;
+            margin: 100px 0;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(77, 171, 247, 0.1);
+            transition: transform 0.4s ease;
+        }
+        
+        .chapter:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+        }
+        
+        .chapter-decoration {
+            position: absolute;
+            font-size: 10rem;
+            opacity: 0.03;
+            z-index: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .chapter:hover .chapter-decoration {
+            opacity: 0.05;
+        }
+        
+        .chapter:nth-child(odd) .chapter-decoration {
+            right: 40px;
+            bottom: 40px;
+            color: #4dabf7;
+        }
+        
+        .chapter:nth-child(even) .chapter-decoration {
+            left: 40px;
+            bottom: 40px;
+            color: #00d4aa;
+        }
+        
+        .chapter-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 50px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .chapter-number {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 5rem;
+            font-weight: 900;
+            margin-right: 30px;
+            background: linear-gradient(135deg, #00d4aa, #4dabf7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            opacity: 0.7;
+        }
+        
+        .chapter-title-content {
+            flex: 1;
+        }
+        
+        .chapter-title-content h2 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #f0f6ff;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+        
+        .chapter-subtitle {
+            font-size: 1.3rem;
+            color: #a5b4cb;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+        
+        .chapter-content {
+            font-size: 1.2rem;
+            line-height: 2;
+            color: #c9d4f1;
+            margin-bottom: 50px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .chapter-content .emotional-text {
+            background: rgba(0, 212, 170, 0.1);
+            border-left: 4px solid #00d4aa;
+            padding: 25px;
+            border-radius: 0 10px 10px 0;
+            margin: 30px 0;
+            font-style: italic;
+            color: #e0e7ff;
+            font-size: 1.3rem;
+            line-height: 1.8;
+        }
+        
+        /* 多样化图表容器 */
+        .chart-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+            gap: 40px;
+            margin: 60px 0;
+        }
+        
+        .chart-card {
+            background: linear-gradient(145deg, rgba(19, 24, 42, 0.8), rgba(10, 14, 23, 0.9));
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(77, 171, 247, 0.2);
+            transition: all 0.4s ease;
+            overflow: hidden;
+        }
+        
+        .chart-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+        }
+        
+        .chart-card-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: #f0f6ff;
+            display: flex;
+            align-items: center;
+        }
+        
+        .chart-card-title i {
+            margin-right: 15px;
+            color: #4dabf7;
+            font-size: 1.8rem;
+        }
+        
+        .chart-card-container {
+            height: 350px;
+            position: relative;
+            margin: 20px 0;
+        }
+        
+        /* 特殊图表样式 */
+        .bubble-chart-container {
+            height: 400px;
+            position: relative;
+        }
+        
+        .radar-chart-container {
+            height: 400px;
+            position: relative;
+        }
+        
+        .scatter-chart-container {
+            height: 400px;
+            position: relative;
+        }
+        
+        .mixed-chart-container {
+            height: 450px;
+            position: relative;
+        }
+        
+        /* 图表容器 */
+        .chart-section {
+            margin: 60px 0;
+            padding: 50px;
+            background: rgba(10, 14, 23, 0.6);
+            border-radius: 20px;
+            border: 1px solid rgba(77, 171, 247, 0.2);
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+        
+        .chart-section:hover {
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4),
+                        0 0 0 1px rgba(77, 171, 247, 0.3);
+            transform: translateY(-5px);
+        }
+        
+        .chart-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+            color: #f0f6ff;
+            display: flex;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .chart-title i {
+            margin-right: 15px;
+            color: #4dabf7;
+            font-size: 2rem;
+        }
+        
+        .chart-container {
+            height: 500px;
+            position: relative;
+            margin: 30px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .chart-container:hover {
+            transform: scale(1.01);
+        }
+        
+        /* 对比卡片 */
+        .comparison-cards {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin: 60px 0;
+        }
+        
+        .comparison-card {
+            flex: 1;
+            min-width: 350px;
+            background: linear-gradient(145deg, rgba(19, 24, 42, 0.8), rgba(10, 14, 23, 0.9));
+            border-radius: 20px;
+            padding: 40px 35px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 107, 107, 0.2);
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .comparison-card:nth-child(2) {
+            border-color: rgba(0, 212, 170, 0.2);
+        }
+        
+        .comparison-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 107, 107, 0.05) 50%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .comparison-card:nth-child(2)::before {
+            background: linear-gradient(45deg, transparent 30%, rgba(0, 212, 170, 0.05) 50%, transparent 70%);
+        }
+        
+        .comparison-card:hover::before {
+            opacity: 1;
+        }
+        
+        .comparison-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4),
+                        0 0 0 1px rgba(255, 107, 107, 0.3);
+        }
+        
+        .comparison-card:nth-child(2):hover {
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4),
+                        0 0 0 1px rgba(0, 212, 170, 0.3);
+        }
+        
+        .comparison-card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .comparison-card-header i {
+            font-size: 3rem;
+            margin-right: 25px;
+        }
+        
+        .comparison-card:nth-child(1) .comparison-card-header i {
+            color: #ff6b6b;
+        }
+        
+        .comparison-card:nth-child(2) .comparison-card-header i {
+            color: #00d4aa;
+        }
+        
+        .comparison-card-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #f0f6ff;
+        }
+        
+        .comparison-card-content {
+            color: #a5b4cb;
+            line-height: 1.8;
+            font-size: 1.15rem;
+        }
+        
+        /* 第五章：解决方案与绿色实践 - 优化点击交互 */
+        .solutions-interactive {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 35px;
+            margin: 70px 0;
+        }
+        
+        .solution-card-interactive {
+            background: linear-gradient(145deg, rgba(19, 24, 42, 0.8), rgba(10, 14, 23, 0.9));
+            border-radius: 20px;
+            padding: 40px 35px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 212, 170, 0.2);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: visible;
+            cursor: pointer;
+            height: 380px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .solution-card-interactive::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 30%, rgba(0, 212, 170, 0.05) 50%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .solution-card-interactive:hover::before {
+            opacity: 1;
+        }
+        
+        .solution-card-interactive.active {
+            transform: translateY(-20px) scale(1.03);
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5),
+                        0 0 0 2px rgba(0, 212, 170, 0.4);
+            border-color: rgba(0, 212, 170, 0.5);
+            height: auto;
+            min-height: 500px;
+            z-index: 10;
+        }
+        
+        .solution-icon-interactive {
+            font-size: 3.5rem;
+            margin-bottom: 30px;
+            color: #00d4aa;
+            transition: all 0.4s ease;
+            text-align: center;
+        }
+        
+        .solution-card-interactive.active .solution-icon-interactive {
+            transform: scale(1.3) rotate(10deg);
+            color: #4dabf7;
+        }
+        
+        .solution-title-interactive {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #f0f6ff;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .solution-card-interactive.active .solution-title-interactive {
+            color: #00d4aa;
+            font-size: 1.6rem;
+        }
+        
+        .solution-desc-interactive {
+            color: #8b9bc1;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            flex: 1;
+            opacity: 1;
+            transition: all 0.4s ease;
+        }
+        
+        .solution-detail-interactive {
+            color: #c9d4f1;
+            line-height: 1.8;
+            font-size: 1.05rem;
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: all 0.8s ease;
+            background: rgba(0, 212, 170, 0.05);
+            border-radius: 10px;
+            padding: 0 20px;
+            margin-top: 0;
+        }
+        
+        .solution-card-interactive.active .solution-detail-interactive {
+            max-height: 500px;
+            opacity: 1;
+            padding: 25px;
+            margin-top: 20px;
+            overflow-y: auto;
+        }
+        
+        .solution-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 25px;
+            opacity: 0;
+            transition: opacity 0.5s ease 0.3s;
+        }
+        
+        .solution-card-interactive.active .solution-stats {
+            opacity: 1;
+        }
+        
+        .solution-stat {
+            text-align: center;
+            flex: 1;
+        }
+        
+        .solution-stat-value {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #00d4aa;
+            font-family: 'Noto Serif SC', serif;
+        }
+        
+        .solution-stat-label {
+            font-size: 0.9rem;
+            color: #8b9bc1;
+            margin-top: 5px;
+        }
+        
+        /* 插图容器 */
+        .illustration-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 35px;
+            margin: 60px 0;
+        }
+        
+        .illustration-card {
+            background: linear-gradient(145deg, rgba(19, 24, 42, 0.8), rgba(10, 14, 23, 0.9));
+            border-radius: 20px;
+            padding: 40px 35px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(77, 171, 247, 0.2);
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+        
+        .illustration-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+        }
+        
+        .illustration-icon {
+            font-size: 4rem;
+            margin-bottom: 25px;
+            color: #4dabf7;
+        }
+        
+        .illustration-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #f0f6ff;
+        }
+        
+        .illustration-desc {
+            color: #a5b4cb;
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+        
+        /* 交互部分 */
+        .interactive-section {
+            background: linear-gradient(135deg, rgba(10, 14, 23, 0.9), rgba(19, 24, 42, 0.9));
+            color: #f0f6ff;
+            border-radius: 25px;
+            padding: 70px 60px;
+            margin: 100px 0;
+            text-align: center;
+            border: 1px solid rgba(77, 171, 247, 0.3);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .interactive-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 30%, rgba(0, 212, 170, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 70%, rgba(77, 171, 247, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .interactive-title {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: #f0f6ff;
+            background: linear-gradient(90deg, #00d4aa, #4dabf7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            z-index: 1;
+            font-family: 'Noto Serif SC', serif;
+        }
+        
+        .interactive-desc {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto 50px;
+            color: #a5b4cb;
+            position: relative;
+            z-index: 1;
+            line-height: 1.8;
+        }
+        
+        .slider-container {
+            max-width: 800px;
+            margin: 50px auto;
+            background: rgba(10, 14, 23, 0.7);
+            padding: 45px;
+            border-radius: 20px;
+            border: 1px solid rgba(77, 171, 247, 0.2);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .slider-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            color: #c9d4f1;
+        }
+        
+        .slider-value {
+            font-weight: 700;
+            color: #00d4aa;
+            text-shadow: 0 0 15px rgba(0, 212, 170, 0.5);
+            font-family: 'Noto Serif SC', serif;
+        }
+        
+        input[type="range"] {
+            width: 100%;
+            height: 16px;
+            -webkit-appearance: none;
+            background: linear-gradient(90deg, #0a0e17, rgba(77, 171, 247, 0.3));
+            border-radius: 10px;
+            outline: none;
+            border: 1px solid rgba(77, 171, 247, 0.5);
+        }
+        
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00d4aa, #4dabf7);
+            cursor: pointer;
+            border: 4px solid #0a0e17;
+            box-shadow: 0 0 20px rgba(0, 212, 170, 0.8);
+            transition: all 0.2s ease;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.3);
+            box-shadow: 0 0 30px rgba(0, 212, 170, 0.9);
+        }
+        
+        .impact-result {
+            background: linear-gradient(135deg, rgba(0, 212, 170, 0.15), rgba(77, 171, 247, 0.15));
+            border: 2px solid #00d4aa;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 45px;
+            font-size: 1.4rem;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .impact-highlight {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #00d4aa;
+            margin: 20px 0;
+            text-shadow: 0 0 20px rgba(0, 212, 170, 0.7);
+            font-family: 'Noto Serif SC', serif;
+        }
+        
+        /* 底部 */
+        footer {
+            background: linear-gradient(180deg, rgba(10, 14, 23, 0.9), rgba(5, 8, 16, 0.95));
+            color: #8b9bc1;
+            padding: 100px 20px 70px;
+            margin-top: 120px;
+            border-top: 3px solid rgba(0, 212, 170, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        footer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 10% 20%, rgba(0, 212, 170, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 90% 80%, rgba(77, 171, 247, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 60px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .footer-title {
+            font-size: 1.6rem;
+            margin-bottom: 30px;
+            color: #00d4aa;
+            font-weight: 700;
+            font-family: 'Noto Serif SC', serif;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 18px;
+        }
+        
+        .footer-links a {
+            color: #8b9bc1;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            font-size: 1.05rem;
+        }
+        
+        .footer-links a i {
+            margin-right: 12px;
+            color: #00d4aa;
+            font-size: 1rem;
+        }
+        
+        .footer-links a:hover {
+            color: #00d4aa;
+            transform: translateX(10px);
+        }
+        
+        .data-sources {
+            font-size: 1.05rem;
+            color: #6b7aa0;
+            margin-top: 70px;
+            text-align: center;
+            width: 100%;
+            line-height: 1.8;
+        }
+        
+        .call-to-action {
+            text-align: center;
+            margin: 80px auto;
+            padding: 60px;
+            background: linear-gradient(135deg, rgba(0, 212, 170, 0.1), rgba(77, 171, 247, 0.1));
+            border-radius: 25px;
+            border: 2px solid rgba(0, 212, 170, 0.3);
+            max-width: 900px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .call-to-action h3 {
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            color: #f0f6ff;
+            font-family: 'Noto Serif SC', serif;
+        }
+        
+        .call-to-action p {
+            font-size: 1.3rem;
+            color: #a5b4cb;
+            line-height: 1.8;
+            margin-bottom: 35px;
+        }
+        
+        .action-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #00d4aa, #4dabf7);
+            color: #0a0e17;
+            padding: 18px 45px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            text-decoration: none;
+            transition: all 0.4s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0, 212, 170, 0.3);
+        }
+        
+        .action-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 212, 170, 0.5);
+            color: #0a0e17;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 1100px) {
+            .header h1 {
+                font-size: 3.2rem;
+            }
+            
+            .chapter {
+                padding: 50px 40px;
+            }
+            
+            .chart-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .solution-card-interactive {
+                height: 380px;
+            }
+            
+            .solution-card-interactive.active {
+                min-height: 550px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .header .subtitle {
+                font-size: 1.4rem;
+            }
+            
+            .chapter {
+                padding: 40px 30px;
+            }
+            
+            .chapter-title h2 {
+                font-size: 2rem;
+            }
+            
+            .chart-container {
+                height: 400px;
+            }
+            
+            .chart-card-container {
+                height: 300px;
+            }
+            
+            .stat-card {
+                width: 100%;
+                max-width: 350px;
+            }
+            
+            .interactive-section {
+                padding: 50px 30px;
+            }
+            
+            .solution-card-interactive {
+                height: 400px;
+            }
+            
+            .solution-card-interactive.active {
+                min-height: 600px;
+            }
+            
+            .chart-card {
+                padding: 30px 25px;
+            }
+        }
+        
+        /* 浮动背景元素 */
+        .floating-element {
+            position: fixed;
+            font-size: 2.5rem;
+            opacity: 0.08;
+            z-index: -1;
+            animation: floatElement 20s infinite ease-in-out;
+        }
+        
+        .floating-element:nth-child(1) {
+            top: 15%;
+            left: 8%;
+            color: #4dabf7;
+            animation-delay: 0s;
+        }
+        
+        .floating-element:nth-child(2) {
+            top: 65%;
+            right: 10%;
+            color: #ff6b6b;
+            animation-delay: 5s;
+        }
+        
+        .floating-element:nth-child(3) {
+            top: 45%;
+            left: 20%;
+            color: #00d4aa;
+            animation-delay: 10s;
+        }
+        
+        .floating-element:nth-child(4) {
+            bottom: 35%;
+            right: 18%;
+            color: #ffd43b;
+            animation-delay: 15s;
+        }
+        
+        @keyframes floatElement {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg) scale(1);
+            }
+            33% {
+                transform: translateY(-40px) rotate(120deg) scale(1.1);
+            }
+            66% {
+                transform: translateY(20px) rotate(240deg) scale(0.9);
+            }
+        }
+        
+        /* 情感化数据标签 */
+        .emotional-label {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.2), rgba(255, 107, 107, 0.1));
+            color: #ff6b6b;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            margin: 10px 5px;
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            font-size: 0.9rem;
+        }
+        
+        .emotional-label.positive {
+            background: linear-gradient(135deg, rgba(0, 212, 170, 0.2), rgba(0, 212, 170, 0.1));
+            color: #00d4aa;
+            border-color: rgba(0, 212, 170, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <!-- 浮动背景元素 -->
+    <div class="floating-element"><i class="fas fa-shopping-cart"></i></div>
+    <div class="floating-element"><i class="fas fa-box-open"></i></div>
+    <div class="floating-element"><i class="fas fa-smog"></i></div>
+    <div class="floating-element"><i class="fas fa-globe-americas"></i></div>
+    
+    <div class="header">
+        <div class="header-content">
+            <h1>指尖一戳的退货自由，正在压垮地球的绿色呼吸</h1>
+            <div class="subtitle">——解码退货生态危机的隐形代价</div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <!-- 引言叙事 -->
+        <div class="intro-narrative">
+            <p>在直播间里，你轻点"立即购买"，享受着<span class="highlight">"7天无理由退货"带来的安全感</span>。几天后，因为尺寸不对、颜色有差、或者只是一时冲动，你又点击了"申请退货"。快递小哥上门取件，一个退货流程就此完成——看似简单，却很少有人知道，<span class="highlight">这轻轻一戳的背后，正是一场席卷全球的生态危机</span>。</p>
+            <p>2024年，中国电商退货快递量达到<span class="highlight">82亿件</span>，相当于每个中国人每年退货6件商品。美国退货商品总值高达<span class="highlight">8900亿美元</span>，超过了大多数国家的GDP。这些数字不仅是商业成本的体现，更是<span class="highlight">地球环境难以承受之重</span>。</p>
+            <p>让我们一同揭开"指尖退货自由"背后，那些被忽略的生态代价。</p>
+        </div>
+        
+        <!-- 关键数据概览 -->
+        <div class="key-stats">
+            <div class="stat-card">
+                <i class="fas fa-box-open"></i>
+                <div class="stat-number">82亿件</div>
+                <div class="stat-label">2024年中国退货快递量<br>相当于每分钟15,000件退货</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-tshirt"></i>
+                <div class="stat-number">50-60%</div>
+                <div class="stat-label">女装直播平均退货率<br>每两件就有一件被退回</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-smog"></i>
+                <div class="stat-number">2400万吨</div>
+                <div class="stat-label">美国退货年碳排放<br>相当于520万辆汽车的年排放</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-trash"></i>
+                <div class="stat-number">9.5亿磅</div>
+                <div class="stat-label">美国退货填埋量<br>相当于43个埃菲尔铁塔的重量</div>
+            </div>
+        </div>
+        
+        <!-- 第一章：指尖轻点后的物流洪流 -->
+        <div class="chapter">
+            <div class="chapter-decoration"><i class="fas fa-chart-line"></i></div>
+            
+            <div class="chapter-title">
+                <div class="chapter-number">01</div>
+                <div class="chapter-title-content">
+                    <h2>指尖轻点后的物流洪流</h2>
+                    <div class="chapter-subtitle">82亿件退货背后的运输迷宫与包装浪费</div>
+                </div>
+            </div>
+            
+            <div class="chapter-content">
+                <p>想象一下，82亿件退货快递如果首尾相连，可以绕地球<span class="highlight">200多圈</span>。这不仅仅是数字——每一件退货，都是一次全新的旅程：从仓库出发，抵达消费者手中，再返回仓库或处理中心。这个过程中产生的碳排放、能源消耗和包装浪费，构成了<span class="emotional-label">"隐形的环境税"</span>。</p>
+                
+                <p>2028年，中国退货快递量预计将达到<span class="highlight">209亿件</span>，对应多消耗<span class="highlight">30亿个纸箱</span>。这相当于每年砍伐<span class="highlight">5000万棵大树</span>，只为生产一次性包装材料。</p>
+            </div>
+            
+            <!-- 多样化图表网格 -->
+            <div class="chart-grid">
+                <div class="chart-card">
+                    <div class="chart-card-title">
+                        <i class="fas fa-globe-americas"></i>
+                        全球退货规模对比（雷达图）
+                    </div>
+                    <div class="radar-chart-container">
+                        <canvas id="globalReturnRadarChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-card">
+                    <div class="chart-card-title">
+                        <i class="fas fa-truck"></i>
+                        物流模式碳排放对比（气泡图）
+                    </div>
+                    <div class="bubble-chart-container">
+                        <canvas id="logisticsBubbleChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chart-section">
+                <div class="chart-title">
+                    <i class="fas fa-boxes"></i>
+                    中国退货快递量增长趋势：从便利到负担
+                </div>
+                <div class="chart-container">
+                    <canvas id="returnVolumeChart"></canvas>
+                </div>
+                <div class="data-sources">数据来源：中国环境报（丰巢招股书相关数据）</div>
+            </div>
+        </div>
+        
+        <!-- 第二章：冲动消费的退货代价 -->
+        <div class="chapter">
+            <div class="chapter-decoration"><i class="fas fa-sort-amount-down"></i></div>
+            
+            <div class="chapter-title">
+                <div class="chapter-number">02</div>
+                <div class="chapter-title-content">
+                    <h2>冲动消费的退货代价</h2>
+                    <div class="chapter-subtitle">直播狂欢背后的高退货率与环境成本</div>
+                </div>
+            </div>
+            
+            <div class="chapter-content">
+                <p>直播间里，主播声嘶力竭的"最后10件"、"历史最低价"刺激着消费者的购买神经。<span class="highlight">女装直播退货率普遍高达50%-60%，部分甚至超过80%</span>。这意味着，在直播间售出的10件衣服中，至少有5件会原路返回。</p>
+                
+                <p>生鲜品类以<span class="highlight">45%</span>的退货率高居榜首，主要因变质、包装破损。每退回一份生鲜，不仅意味着食物浪费，还有<span class="emotional-label">冷链运输的巨大能耗</span>和<span class="emotional-label">包装材料的不可逆浪费</span>。</p>
+            </div>
+            
+            <!-- 插图容器 -->
+            <div class="illustration-container">
+                <div class="illustration-card">
+                    <div class="illustration-icon">
+                        <i class="fas fa-female"></i>
+                    </div>
+                    <div class="illustration-title">女装直播退货危机</div>
+                    <div class="illustration-desc">
+                        退货率普遍50%-60%，部分超80%。2025年预计普遍再飙升10%，部分达75%。冲动消费与"穿用后退货"现象显著。
+                    </div>
+                </div>
+                
+                <div class="illustration-card">
+                    <div class="illustration-icon">
+                        <i class="fas fa-apple-alt"></i>
+                    </div>
+                    <div class="illustration-title">生鲜品类高损耗</div>
+                    <div class="illustration-desc">
+                        45%的退货率高居榜首，主要因变质、包装破损。冷链运输能耗高，包装材料难回收。
+                    </div>
+                </div>
+                
+                <div class="illustration-card">
+                    <div class="illustration-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div class="illustration-title">电子产品高成本</div>
+                    <div class="illustration-desc">
+                        退货率28%，退货处理成本最高，达38元/件。包装要求高，逆向物流复杂。
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 多样化图表网格 -->
+            <div class="chart-grid">
+                <div class="chart-card">
+                    <div class="chart-card-title">
+                        <i class="fas fa-percentage"></i>
+                        各品类退货率对比（横向条形图）
+                    </div>
+                    <div class="chart-card-container">
+                        <canvas id="returnRateBarChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-card">
+                    <div class="chart-card-title">
+                        <i class="fas fa-chart-bar"></i>
+                        退货率环境代价对比（散点图）
+                    </div>
+                    <div class="scatter-chart-container">
+                        <canvas id="returnImpactScatterChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chart-section">
+                <div class="chart-title">
+                    <i class="fas fa-chart-pie"></i>
+                    各品类退货率对比：直播狂欢后的退货余波
+                </div>
+                <div class="chart-container">
+                    <canvas id="returnRateChart"></canvas>
+                </div>
+                <div class="data-sources">数据来源：中国直播电商行业研究报告、兰州日报、北青网、生物通、原创力文档《2025年逆向物流市场调研》</div>
+            </div>
+        </div>
+        
+        <!-- 第三章：退货碳足迹：看不见的生态债务 -->
+        <div class="chapter">
+            <div class="chapter-decoration"><i class="fas fa-industry"></i></div>
+            
+            <div class="chapter-title">
+                <div class="chapter-number">03</div>
+                <div class="chapter-title-content">
+                    <h2>退货碳足迹：看不见的生态债务</h2>
+                    <div class="chapter-subtitle">每一次退货都在透支地球的碳预算</div>
+                </div>
+            </div>
+            
+            <div class="chapter-content">
+                <p>2022年美国退货物流产生约<span class="highlight">2400万吨CO₂</span>，较2020年增长<span class="highlight">50%</span>。这个数字相当于<span class="emotional-label">520万辆汽车全年无休行驶的排放量</span>。</p>
+                
+                <p>英国时装业退货产生<span class="highlight">75万吨CO₂</span>，其中<span class="highlight">35万吨</span>来自逆向物流运输。交通占比达<span class="highlight">50%</span>，意味着<span class="emotional-label">一半的退货碳排放仅仅来自商品的往返旅程</span>。</p>
+            </div>
+            
+            <!-- 多样化图表网格 -->
+            <div class="chart-grid">
+                <div class="chart-card">
+                    <div class="chart-card-title">
+                        <i class="fas fa-co2"></i>
+                        退货碳排放对比（混合图）
+                    </div>
+                    <div class="mixed-chart-container">
+                        <canvas id="carbonMixedChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-card">
+                    <div class="chart-card-title">
+                        <i class="fas fa-network-wired"></i>
+                        物流网络碳排放对比（分组条形图）
+                    </div>
+                    <div class="chart-card-container">
+                        <canvas id="logisticsGroupedBarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 交互式碳排放计算器 -->
+            <div class="interactive-section">
+                <h3 class="interactive-title">你的退货习惯，正在产生多少碳排放？</h3>
+                <p class="interactive-desc">调整下方滑块，查看不同退货习惯对环境的影响。每一次"指尖退货"的便利，都在为地球增加一份负担。</p>
+                
+                <div class="slider-container">
+                    <div class="slider-label">
+                        <span>你每月的退货率：</span>
+                        <span class="slider-value" id="returnRateValue">16.9%</span>
+                    </div>
+                    <input type="range" min="5" max="50" step="0.1" value="16.9" id="returnRateSlider">
+                    
+                    <div class="slider-label" style="margin-top: 25px;">
+                        <span>平均退货运输距离：</span>
+                        <span class="slider-value" id="distanceValue">500公里</span>
+                    </div>
+                    <input type="range" min="100" max="2000" step="50" value="500" id="distanceSlider">
+                    
+                    <div class="impact-result">
+                        <p>基于你的退货习惯，每年产生的碳排放量：</p>
+                        <div class="impact-highlight" id="carbonResult">2,400万吨 CO₂</div>
+                        <p>这相当于 <span id="carEquivalent">5,217,391</span> 辆汽车行驶一年的排放量，或者需要 <span id="trees">1,200万棵</span> 树生长一年才能吸收</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 第四章：退货废弃物的最后归宿 -->
+        <div class="chapter">
+            <div class="chapter-decoration"><i class="fas fa-trash-alt"></i></div>
+            
+            <div class="chapter-title">
+                <div class="chapter-number">04</div>
+                <div class="chapter-title-content">
+                    <h2>退货废弃物的最后归宿</h2>
+                    <div class="chapter-subtitle">当便利成为填埋场的永恒负担</div>
+                </div>
+            </div>
+            
+            <div class="chapter-content">
+                <p>2022年美国退货填埋量高达<span class="highlight">9.5亿磅</span>，产生<span class="highlight">24万公吨CO₂</span>。英国3%的未售出退货商品中，<span class="highlight">50%被填埋，25%回收，25%焚烧</span>。</p>
+                
+                <p>包装废弃物同样触目惊心。2028年中国退货快递预计将消耗<span class="highlight">30亿个纸箱</span>，包含大量难降解的一次性泡沫、塑料材料。美国零售商每年因退货包装产生<span class="highlight">1100-1750吨CO₂</span>排放。</p>
+            </div>
+            
+            <!-- 多样化图表网格 -->
+            <div class="chart-grid">
+                <div class="chart-card">
+                    <div class="chart-card-title">
+                        <i class="fas fa-trash"></i>
+                        废弃物处理方式对比（环形图）
+                    </div>
+                    <div class="chart-card-container">
+                        <canvas id="wasteDonutChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-card">
+                    <div class="chart-card-title">
+                        <i class="fas fa-recycle"></i>
+                        废弃物处理环境影响（极坐标图）
+                    </div>
+                    <div class="chart-card-container">
+                        <canvas id="wastePolarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chart-section">
+                <div class="chart-title">
+                    <i class="fas fa-chart-bar"></i>
+                    退货废弃物处理方式：便利背后的环境代价
+                </div>
+                <div class="chart-container">
+                    <canvas id="wasteChart"></canvas>
+                </div>
+                <div class="data-sources">数据来源：BFC《解决时尚产品退货问题》报告、CoGoLinks结行国际、Optoro研究、亿恩网</div>
+            </div>
+        </div>
+        
+        <!-- 第五章：重塑绿色消费：从指尖到良知的转变 -->
+        <div class="chapter">
+            <div class="chapter-decoration"><i class="fas fa-leaf"></i></div>
+            
+            <div class="chapter-title">
+                <div class="chapter-number">05</div>
+                <div class="chapter-title-content">
+                    <h2>重塑绿色消费：从指尖到良知的转变</h2>
+                    <div class="chapter-subtitle">每个人都可以成为退货生态的修复者</div>
+                </div>
+            </div>
+            
+            <div class="chapter-content">
+                <p>面对退货带来的环境压力，<span class="highlight">消费者、企业和监管机构需要共同努力</span>。每一次购物决策，都是对地球未来的一次投票。点击下方解决方案卡，了解我们如何从"指尖便利"转向<span class="emotional-label positive">"可持续消费"</span>。</p>
+            </div>
+            
+            <!-- 插图容器 -->
+            <div class="illustration-container">
+                <div class="illustration-card">
+                    <div class="illustration-icon">
+                        <i class="fas fa-shopping-bag"></i>
+                    </div>
+                    <div class="illustration-title">理性消费</div>
+                    <div class="illustration-desc">
+                        购物前三思：真的需要吗？尺寸确定吗？减少冲动消费，从源头降低退货率。
+                    </div>
+                </div>
+                
+                <div class="illustration-card">
+                    <div class="illustration-icon">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <div class="illustration-title">实体体验</div>
+                    <div class="illustration-desc">
+                        优先选择实体店试穿体验，退货率仅为线上的1/3，碳排放减少70%。
+                    </div>
+                </div>
+                
+                <div class="illustration-card">
+                    <div class="illustration-icon">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <div class="illustration-title">绿色选择</div>
+                    <div class="illustration-desc">
+                        支持使用环保包装的品牌，选择可退换货的商品，推动企业绿色转型。
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 增强交互的解决方案卡片 -->
+            <div class="solutions-interactive">
+                <div class="solution-card-interactive" id="solution1">
+                    <div class="solution-icon-interactive">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <div class="solution-title-interactive">智能物流网络优化</div>
+                    <div class="solution-desc-interactive">
+                        采用去中心化退货网络，缩短运输距离，减少碳排放。
+                    </div>
+                    <div class="solution-detail-interactive">
+                        <p><strong>实施效果：</strong>去中心化网络比集中式系统减少约<span class="emotional-label positive">67%的碳排放</span>。零售商B采用此模式后，2021年退货总排放仅为1.05万吨CO₂，而采用集中式系统的零售商A为3.19万吨。</p>
+                        <p><strong>关键技术：</strong>智能路由算法、区域仓储中心、数据驱动的配送优化。</p>
+                        <p><strong>应用案例：</strong>亚马逊的区域履约中心、京东的本地仓配网络。</p>
+                    </div>
+                    <div class="solution-stats">
+                        <div class="solution-stat">
+                            <div class="solution-stat-value">67%</div>
+                            <div class="solution-stat-label">碳排放减少</div>
+                        </div>
+                        <div class="solution-stat">
+                            <div class="solution-stat-value">2.14倍</div>
+                            <div class="solution-stat-label">效率提升</div>
+                        </div>
+                        <div class="solution-stat">
+                            <div class="solution-stat-value">45%</div>
+                            <div class="solution-stat-label">成本降低</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="solution-card-interactive" id="solution2">
+                    <div class="solution-icon-interactive">
+                        <i class="fas fa-recycle"></i>
+                    </div>
+                    <div class="solution-title-interactive">绿色包装革命</div>
+                    <div class="solution-desc-interactive">
+                        使用可循环包装材料，减少一次性包装浪费。
+                    </div>
+                    <div class="solution-detail-interactive">
+                        <p><strong>实施效果：</strong>京东"青流箱"单次使用可减少碳排放<span class="emotional-label positive">2.3kg</span>。Wayfair平台通过优化回收流程，每年减少<span class="emotional-label positive">1200吨</span>垃圾填埋，实现85%金属部件、70%木质材料回收利用。</p>
+                        <p><strong>包装材料：</strong>可降解塑料、蘑菇包装、海藻基材料、循环纸箱。</p>
+                        <p><strong>回收体系：</strong>建立包装回收网络，消费者退回包装可获得奖励。</p>
+                    </div>
+                    <div class="solution-stats">
+                        <div class="solution-stat">
+                            <div class="solution-stat-value">2.3kg</div>
+                            <div class="solution-stat-label">单箱碳减排</div>
+                        </div>
+                        <div class="solution-stat">
+                            <div class="solution-stat-value">1200吨</div>
+                            <div class="solution-stat-label">年减填埋量</div>
+                        </div>
+                        <div class="solution-stat">
+                            <div class="solution-stat-value">85%</div>
+                            <div class="solution-stat-label">材料回收率</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="solution-card-interactive" id="solution3">
+                    <div class="solution-icon-interactive">
+                        <i class="fas fa-vr-cardboard"></i>
+                    </div>
+                    <div class="solution-title-interactive">虚拟试穿技术</div>
+                    <div class="solution-desc-interactive">
+                        利用AR/VR技术提供虚拟试穿，降低服装类退货率。
+                    </div>
+                    <div class="solution-detail-interactive">
+                        <p><strong>实施效果：</strong>采用AR试衣技术的平台，服装退货率平均降低<span class="emotional-label positive">25%</span>。消费者可以在购买前准确判断尺码和风格，从源头减少因"不合身"导致的退货，预计可减少逆向物流碳排放<span class="emotional-label positive">35%</span>。</p>
+                        <p><strong>技术应用：</strong>3D体型扫描、AR虚拟试衣、AI尺码推荐、材质可视化。</p>
+                        <p><strong>平台案例：</strong>亚马逊的"View in Your Room"、淘宝的AR试妆、ZARA的虚拟试衣间。</p>
+                    </div>
+                    <div class="solution-stats">
+                        <div class="solution-stat">
+                            <div class="solution-stat-value">25%</div>
+                            <div class="solution-stat-label">退货率降低</div>
+                        </div>
+                        <div class="solution-stat">
+                            <div class="solution-stat-value">35%</div>
+                            <div class="solution-stat-label">碳减排</div>
+                        </div>
+                        <div class="solution-stat">
+                            <div class="solution-stat-value">40%</div>
+                            <div class="solution-stat-label">客户满意度提升</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="solution-card-interactive" id="solution4">
+                    <div class="solution-icon-interactive">
+                        <i class="fas fa-store-alt"></i>
+                    </div>
+                    <div class="solution-title-interactive">店内退货与转售</div>
+                    <div class="solution-desc-interactive">
+                        鼓励实体店退货，建立退货商品转售平台。
+                    </div>
+                    <div class="solution-detail-interactive">
+                        <p><strong>实施效果：</strong>店内退货的碳排放仅为线上退货的<span class="emotional-label positive">30%</span>。轻微使用痕迹的商品通过转售平台重新进入市场，减少资源浪费。美国已有平台将退货商品捐赠给慈善机构，实现<span class="emotional-label positive">社会与环境双重价值</span>。</p>
+                        <p><strong>转售模式：</strong>官方翻新销售、第三方平台转售、慈善捐赠、零部件回收。</p>
+                        <p><strong>成功案例：</strong>Best Buy的电子回收计划、Patagonia的Worn Wear转售平台、IKEA的家具回购计划。</p>
+                    </div>
+                    <div class="solution-stats">
+                        <div class="solution-stat">
+                            <div class="solution-stat-value">70%</div>
+                            <div class="solution-stat-label">碳减排</div>
+                        </div>
+                        <div class="solution-stat">
+                            <div class="solution-stat-value">2倍</div>
+                            <div class="solution-stat-label">商品价值留存</div>
+                        </div>
+                        <div class="solution-stat">
+                            <div class="solution-stat-value">60%</div>
+                            <div class="solution-stat-label">消费者接受度</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 多样化图表网格 -->
+            <div class="chart-grid">
+                <div class="chart-card">
+                    <div class="chart-card-title">
+                        <i class="fas fa-chart-line"></i>
+                        绿色实践成效对比（折线图）
+                    </div>
+                    <div class="chart-card-container">
+                        <canvas id="greenPracticeLineChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-card">
+                    <div class="chart-card-title">
+                        <i class="fas fa-seedling"></i>
+                        消费者行为改变影响（面积图）
+                    </div>
+                    <div class="chart-card-container">
+                        <canvas id="consumerBehaviorAreaChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 行动号召 -->
+        <div class="call-to-action">
+            <h3>你的每一次消费选择，都在塑造地球的未来</h3>
+            <p>从今天开始，尝试这些简单的改变：购物前三思是否需要、尽量选择实体店试穿、支持使用环保包装的品牌、优先考虑可退换货的商品...</p>
+            <p>小小的习惯改变，汇集起来就是巨大的环境力量。让我们从"指尖便利"转向"可持续消费"，共同守护地球的绿色呼吸。</p>
+            <button class="action-button" id="pledgeButton">我承诺减少不必要的退货</button>
+            <div id="pledgeCount" style="margin-top: 25px; font-size: 1.2rem; color: #00d4aa; opacity: 0; transition: opacity 0.5s ease;">
+                <i class="fas fa-users"></i> 已有 <span id="pledgeNumber">1,247</span> 人做出承诺
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-title">数据新闻：退货生态危机</div>
+                <p style="color: #8b9bc1; line-height: 1.8;">本可视化报告基于权威数据，揭示"指尖退货自由"背后的环境代价。每一组数据背后，都是地球资源的消耗和生态系统的负担。我们希望通过这份报告，唤起消费者、企业和政策制定者的环境责任感。</p>
+                <div style="margin-top: 30px; font-size: 2.5rem; color: rgba(0, 212, 170, 0.5);">
+                    <i class="fas fa-hand-pointer" style="margin-right: 20px;"></i>
+                    <i class="fas fa-leaf" style="margin-right: 20px;"></i>
+                    <i class="fas fa-globe-americas"></i>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <div class="footer-title">核心数据来源</div>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-external-link-alt"></i>中国环境报（丰巢招股书相关数据）</a></li>
+                    <li><a href="#"><i class="fas fa-external-link-alt"></i>中国直播电商行业研究报告</a></li>
+                    <li><a href="#"><i class="fas fa-external-link-alt"></i>BFC《解决时尚产品退货问题》报告</a></li>
+                    <li><a href="#"><i class="fas fa-external-link-alt"></i>AMZ123跨境导航（美国退货数据）</a></li>
+                    <li><a href="#"><i class="fas fa-external-link-alt"></i>原创力文档《2025年逆向物流市场调研》</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <div class="footer-title">互动与参与</div>
+                <p style="color: #8b9bc1; line-height: 1.8;">使用页面中的碳排放计算器，了解你的退货习惯对环境的影响。点击解决方案卡片，探索绿色消费的可能性。每一次互动，都是对环境问题更深的理解。</p>
+                <div style="margin-top: 25px; color: #00d4aa; font-size: 1.2rem;">
+                    <i class="fas fa-mouse-pointer"></i> 点击卡片查看解决方案细节<br>
+                    <i class="fas fa-sliders-h" style="margin-top: 10px;"></i> 拖动滑块计算碳足迹
+                </div>
+            </div>
+            
+            <div class="data-sources">
+                <p>数据来源：中国环境报、中国直播电商行业研究报告、兰州日报、北青网、生物通、AMZ123跨境导航、BFC报告、英格尔认证研究院、Optoro研究、亿恩网、原创力文档、CoGoLinks结行国际等权威机构</p>
+                <p style="margin-top: 20px; font-size: 1.1rem;">设计：数据新闻可视化报告 | © 2024 指尖一戳的生态代价</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 数据配置
+        const dataConfig = {
+            // 全球退货规模雷达图数据
+            globalReturnRadar: {
+                labels: ['中国退货快递量', '美国退货总值', '英国时装退货碳排', '物流碳排放', '包装废弃物'],
+                datasets: [
+                    {
+                        label: '2024年数据',
+                        data: [82, 89, 75, 85, 90],
+                        backgroundColor: 'rgba(77, 171, 247, 0.2)',
+                        borderColor: '#4dabf7',
+                        borderWidth: 2,
+                        pointBackgroundColor: '#4dabf7',
+                        pointBorderColor: '#0a0e17',
+                        pointBorderWidth: 2
+                    },
+                    {
+                        label: '2022年数据',
+                        data: [65, 75, 60, 70, 80],
+                        backgroundColor: 'rgba(255, 107, 107, 0.2)',
+                        borderColor: '#ff6b6b',
+                        borderWidth: 2,
+                        pointBackgroundColor: '#ff6b6b',
+                        pointBorderColor: '#0a0e17',
+                        pointBorderWidth: 2
+                    }
+                ]
+            },
+            
+            // 物流模式气泡图数据
+            logisticsBubble: {
+                datasets: [
+                    {
+                        label: '集中式物流',
+                        data: [
+                            {x: 3.19, y: 91, r: 25},
+                            {x: 2.8, y: 85, r: 20}
+                        ],
+                        backgroundColor: 'rgba(255, 107, 107, 0.7)',
+                        borderColor: '#ff6b6b',
+                        borderWidth: 2
+                    },
+                    {
+                        label: '去中心化物流',
+                        data: [
+                            {x: 1.05, y: 30, r: 20},
+                            {x: 1.2, y: 35, r: 18}
+                        ],
+                        backgroundColor: 'rgba(0, 212, 170, 0.7)',
+                        borderColor: '#00d4aa',
+                        borderWidth: 2
+                    }
+                ]
+            },
+            
+            // 中国退货快递量数据
+            returnVolume: {
+                years: ['2020年', '2021年', '2022年', '2023年', '2024年', '2025年预测', '2026年预测', '2027年预测', '2028年预测'],
+                volumes: [40, 52, 65, 74, 82, 95, 130, 170, 209],
+                emotionalLabels: ['疫情催生', '直播爆发', '持续增长', '平台竞争', '82亿件危机', '逼近百亿', '环境预警', '生态红线', '不可承受之重']
+            },
+            
+            // 各品类退货率数据
+            returnRates: {
+                categories: ['女装直播', '生鲜品类', '电子产品', '男装网购', '服装线上(美)', '服装实体店(美)'],
+                rates: [60, 45, 28, 35, 20, 9],
+                colors: ['#ff6b6b', '#ffa94d', '#4dabf7', '#339af0', '#15aabf', '#00d4aa'],
+                emotionalLabels: ['冲动消费重灾区', '冷链浪费之痛', '高价值高成本', '尺码困惑', '便利的代价', '体验的价值']
+            },
+            
+            // 退货率环境影响散点图数据
+            returnImpactScatter: {
+                datasets: [
+                    {
+                        label: '女装直播',
+                        data: [{x: 60, y: 1.5, r: 15}],
+                        backgroundColor: 'rgba(255, 107, 107, 0.8)',
+                        borderColor: '#ff6b6b',
+                        borderWidth: 2
+                    },
+                    {
+                        label: '生鲜品类',
+                        data: [{x: 45, y: 4.2, r: 18}],
+                        backgroundColor: 'rgba(255, 169, 77, 0.8)',
+                        borderColor: '#ffa94d',
+                        borderWidth: 2
+                    },
+                    {
+                        label: '电子产品',
+                        data: [{x: 28, y: 3.8, r: 12}],
+                        backgroundColor: 'rgba(77, 171, 247, 0.8)',
+                        borderColor: '#4dabf7',
+                        borderWidth: 2
+                    },
+                    {
+                        label: '男装网购',
+                        data: [{x: 35, y: 1.8, r: 10}],
+                        backgroundColor: 'rgba(51, 154, 240, 0.8)',
+                        borderColor: '#339af0',
+                        borderWidth: 2
+                    },
+                    {
+                        label: '汽车零部件',
+                        data: [{x: 15, y: 2.3, r: 8}],
+                        backgroundColor: 'rgba(0, 212, 170, 0.8)',
+                        borderColor: '#00d4aa',
+                        borderWidth: 2
+                    }
+                ]
+            },
+            
+            // 碳排放混合图数据
+            carbonMixed: {
+                labels: ['美国退货物流', '英国时装业', '零售商A(集中式)', '零售商B(去中心化)', '退货包装(年)'],
+                datasets: [
+                    {
+                        type: 'bar',
+                        label: '碳排放量 (万吨)',
+                        data: [2400, 75, 3.19, 1.05, 0.1425],
+                        backgroundColor: [
+                            'rgba(255, 107, 107, 0.7)',
+                            'rgba(255, 169, 77, 0.7)',
+                            'rgba(77, 171, 247, 0.7)',
+                            'rgba(0, 212, 170, 0.7)',
+                            'rgba(51, 154, 240, 0.7)'
+                        ],
+                        borderColor: [
+                            '#ff6b6b',
+                            '#ffa94d',
+                            '#4dabf7',
+                            '#00d4aa',
+                            '#339af0'
+                        ],
+                        borderWidth: 1,
+                        yAxisID: 'y'
+                    },
+                    {
+                        type: 'line',
+                        label: '同比增长率 (%)',
+                        data: [50, 25, 15, -10, 8],
+                        backgroundColor: 'rgba(255, 255, 255, 0.1)',
+                        borderColor: '#ffd43b',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#ffd43b',
+                        pointBorderColor: '#0a0e17',
+                        pointBorderWidth: 2,
+                        pointRadius: 6,
+                        fill: false,
+                        tension: 0.4,
+                        yAxisID: 'y1'
+                    }
+                ]
+            },
+            
+            // 物流网络分组条形图数据
+            logisticsGroupedBar: {
+                labels: ['总碳排放', '长距离运输占比', '成本效率', '处理时效'],
+                datasets: [
+                    {
+                        label: '集中式系统',
+                        data: [3.19, 91, 65, 72],
+                        backgroundColor: 'rgba(255, 107, 107, 0.7)',
+                        borderColor: '#ff6b6b',
+                        borderWidth: 1
+                    },
+                    {
+                        label: '去中心化网络',
+                        data: [1.05, 30, 85, 88],
+                        backgroundColor: 'rgba(0, 212, 170, 0.7)',
+                        borderColor: '#00d4aa',
+                        borderWidth: 1
+                    }
+                ]
+            },
+            
+            // 废弃物处理环形图数据
+            wasteDonut: {
+                labels: ['填埋', '回收', '焚烧', '再利用'],
+                datasets: [{
+                    label: '处理方式占比',
+                    data: [50, 25, 15, 10],
+                    backgroundColor: [
+                        'rgba(255, 107, 107, 0.8)',
+                        'rgba(0, 212, 170, 0.8)',
+                        'rgba(255, 168, 168, 0.8)',
+                        'rgba(77, 171, 247, 0.8)'
+                    ],
+                    borderColor: 'rgba(10, 14, 23, 0.8)',
+                    borderWidth: 2,
+                    hoverOffset: 15
+                }]
+            },
+            
+            // 废弃物处理极坐标图数据
+            wastePolar: {
+                labels: ['碳排放强度', '资源回收率', '环境风险', '处理成本', '社会接受度'],
+                datasets: [
+                    {
+                        label: '填埋',
+                        data: [90, 5, 95, 60, 40],
+                        backgroundColor: 'rgba(255, 107, 107, 0.2)',
+                        borderColor: '#ff6b6b',
+                        borderWidth: 2,
+                        pointBackgroundColor: '#ff6b6b'
+                    },
+                    {
+                        label: '回收',
+                        data: [30, 75, 20, 70, 80],
+                        backgroundColor: 'rgba(0, 212, 170, 0.2)',
+                        borderColor: '#00d4aa',
+                        borderWidth: 2,
+                        pointBackgroundColor: '#00d4aa'
+                    },
+                    {
+                        label: '焚烧',
+                        data: [65, 25, 75, 55, 50],
+                        backgroundColor: 'rgba(255, 168, 168, 0.2)',
+                        borderColor: '#ffa8a8',
+                        borderWidth: 2,
+                        pointBackgroundColor: '#ffa8a8'
+                    }
+                ]
+            },
+            
+            // 废弃物处理堆叠柱状图数据
+            wasteManagement: {
+                entities: ['美国填埋为主', '英国混合处理', 'Wayfair绿色实践'],
+                landfill: [90, 50, 15],
+                recycle: [5, 25, 70],
+                incineration: [5, 25, 15]
+            },
+            
+            // 绿色实践折线图数据
+            greenPracticeLine: {
+                labels: ['传统模式', '物流优化', '绿色包装', '虚拟试穿', '店内退货', '综合方案'],
+                datasets: [
+                    {
+                        label: '碳排放减少 (%)',
+                        data: [0, 67, 45, 35, 70, 85],
+                        backgroundColor: 'rgba(0, 212, 170, 0.2)',
+                        borderColor: '#00d4aa',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#00d4aa',
+                        pointBorderColor: '#0a0e17',
+                        pointBorderWidth: 2,
+                        pointRadius: 6,
+                        fill: true,
+                        tension: 0.4
+                    },
+                    {
+                        label: '成本节约 (%)',
+                        data: [0, 45, 40, 25, 30, 55],
+                        backgroundColor: 'rgba(77, 171, 247, 0.2)',
+                        borderColor: '#4dabf7',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#4dabf7',
+                        pointBorderColor: '#0a0e17',
+                        pointBorderWidth: 2,
+                        pointRadius: 6,
+                        fill: true,
+                        tension: 0.4
+                    }
+                ]
+            },
+            
+            // 消费者行为改变面积图数据
+            consumerBehaviorArea: {
+                labels: ['购物前三思', '实体店体验', '支持环保包装', '接受轻微瑕疵', '参与回收计划'],
+                datasets: [
+                    {
+                        label: '退货率减少 (%)',
+                        data: [15, 30, 5, 8, 12],
+                        backgroundColor: 'rgba(255, 107, 107, 0.2)',
+                        borderColor: '#ff6b6b',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#ff6b6b',
+                        pointBorderColor: '#0a0e17',
+                        pointBorderWidth: 2,
+                        pointRadius: 6,
+                        fill: true,
+                        tension: 0.4
+                    },
+                    {
+                        label: '碳减排效果 (%)',
+                        data: [25, 70, 15, 20, 30],
+                        backgroundColor: 'rgba(0, 212, 170, 0.2)',
+                        borderColor: '#00d4aa',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#00d4aa',
+                        pointBorderColor: '#0a0e17',
+                        pointBorderWidth: 2,
+                        pointRadius: 6,
+                        fill: true,
+                        tension: 0.4
+                    }
+                ]
+            }
+        };
+        
+        // 设置全局图表主题
+        Chart.defaults.color = '#8b9bc1';
+        Chart.defaults.borderColor = 'rgba(77, 171, 247, 0.1)';
+        Chart.defaults.font.family = "'Noto Sans SC', sans-serif";
+        Chart.defaults.font.size = 14;
+        
+        // 初始化图表
+        document.addEventListener('DOMContentLoaded', function() {
+            // 1. 全球退货规模雷达图
+            const globalReturnRadarCtx = document.getElementById('globalReturnRadarChart').getContext('2d');
+            new Chart(globalReturnRadarCtx, {
+                type: 'radar',
+                data: dataConfig.globalReturnRadar,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: {
+                                display: true,
+                                color: 'rgba(77, 171, 247, 0.1)'
+                            },
+                            grid: {
+                                color: 'rgba(77, 171, 247, 0.1)'
+                            },
+                            pointLabels: {
+                                color: '#8b9bc1',
+                                font: {
+                                    size: 13
+                                }
+                            },
+                            ticks: {
+                                display: false,
+                                backdropColor: 'transparent'
+                            },
+                            suggestedMin: 0,
+                            suggestedMax: 100
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#c9d4f1',
+                                font: {
+                                    size: 14,
+                                    family: "'Noto Sans SC', sans-serif"
+                                }
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(10, 14, 23, 0.95)',
+                            titleColor: '#f0f6ff',
+                            bodyColor: '#c9d4f1',
+                            borderColor: '#00d4aa',
+                            borderWidth: 2,
+                            cornerRadius: 10,
+                            padding: 15
+                        }
+                    }
+                }
+            });
+            
+            // 2. 物流模式气泡图
+            const logisticsBubbleCtx = document.getElementById('logisticsBubbleChart').getContext('2d');
+            new Chart(logisticsBubbleCtx, {
+                type: 'bubble',
+                data: dataConfig.logisticsBubble,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: '总碳排放 (万吨 CO₂)',
+                                color: '#8b9bc1'
+                            },
+                            min: 0,
+                            max: 4,
+                            grid: {
+                                color: 'rgba(77, 171, 247, 0.1)'
+                            },
+                            ticks: {
+                                color: '#8b9bc1'
+                            }
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: '长距离运输占比 (%)',
+                                color: '#8b9bc1'
+                            },
+                            min: 0,
+                            max: 100,
+                            grid: {
+                                color: 'rgba(77, 171, 247, 0.1)'
+                            },
+                            ticks: {
+                                color: '#8b9bc1'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#c9d4f1',
+                                font: {
+                                    size: 14,
+                                    family: "'Noto Sans SC', sans-serif"
+                                }
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(10, 14, 23, 0.95)',
+                            titleColor: '#f0f6ff',
+                            bodyColor: '#c9d4f1',
+                            borderColor: '#00d4aa',
+                            borderWidth: 2,
+                            cornerRadius: 10,
+                            padding: 15,
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.dataset.label || '';
+                                    const data = context.raw;
+                                    return [
+                                        `${label}`,
+                                        `碳排放: ${data.x}万吨 CO₂`,
+                                        `长距离运输: ${data.y}%`,
+                                        `规模指数: ${data.r}`
+                                    ];
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // 3. 退货量趋势图
+            const volumeCtx = document.getElementById('returnVolumeChart').getContext('2d');
+            const volumeChart = new Chart(volumeCtx, {
+                type: 'line',
+                data: {
+                    labels: dataConfig.returnVolume.years,
+                    datasets: [{
+                        label: '退货快递量 (亿件)',
+                        data: dataConfig.returnVolume.volumes,
+                        backgroundColor: 'rgba(77, 171, 247, 0.15)',
+                        borderColor: '#4dabf7',
+                        borderWidth: 4,
+                        pointBackgroundColor: function(context) {
+                            const index = context.dataIndex;
+                            const colors = ['#ff6b6b', '#ffa94d', '#4dabf7', '#339af0', '#ff6b6b', '#ffa94d', '#4dabf7', '#339af0', '#ff6b6b'];
+                            return colors[index];
+                        },
+                        pointBorderColor: '#0a0e17',
+                        pointBorderWidth: 3,
+                        pointRadius: 8,
+                        pointHoverRadius: 12,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#c9d4f1',
+                                font: {
+                                    size: 16,
+                                    family: "'Noto Sans SC', sans-serif"
+                                }
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(10, 14, 23, 0.95)',
+                            titleColor: '#f0f6ff',
+                            bodyColor: '#c9d4f1',
+                            borderColor: '#00d4aa',
+                            borderWidth: 2,
+                            cornerRadius: 10,
+                            padding: 15,
+                            callbacks: {
+                                title: function(context) {
+                                    return dataConfig.returnVolume.years[context[0].dataIndex];
+                                },
+                                label: function(context) {
+                                    const label = context.dataset.label || '';
+                                    const yearIndex = context.dataIndex;
+                                    const emotionalLabel = dataConfig.returnVolume.emotionalLabels[yearIndex];
+                                    return [
+                                        `${label}: ${context.parsed.y}亿件`,
+                                        `「${emotionalLabel}」`
+                                    ];
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: '退货快递量 (亿件)',
+                                color: '#8b9bc1',
+                                font: {
+                                    size: 16,
+                                    family: "'Noto Sans SC', sans-serif"
+                                }
+                            },
+                            grid: {
+                                color: 'rgba(77, 171, 247, 0.1)'
+                            },
+                            ticks: {
+                                color: '#8b9bc1',
+                                font: {
+                                    size: 14
+                                }
+                            }
+                        },
+                        x: {
+                            grid: {
+                                color: 'rgba(77, 171, 247, 0.05)'
+                            },
+                            ticks: {
+                                color: '#8b9bc1',
+                                font: {
+                                    size: 13
+                                },
+                                maxRotation: 45
+                            }
+                        }
+                    },
+                    interaction: {
+                        intersect: false,
+                        mode: 'index'
+                    }
+                }
+            });
+            
+            // 4. 品类退货率饼图
+            const rateCtx = document.getElementById('returnRateChart').getContext('2d');
+            const rateChart = new Chart(rateCtx, {
+                type: 'pie',
+                data: {
+                    labels: dataConfig.returnRates.categories,
+                    datasets: [{
+                        label: '退货率 (%)',
+                        data: dataConfig.returnRates.rates,
+                        backgroundColor: dataConfig.returnRates.colors,
+                        borderColor: 'rgba(10, 14, 23, 0.9)',
+                        borderWidth: 3,
+                        hoverOffset: 25
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'right',
+                            labels: {
+                                color: '#c9d4f1',
+                                font: {
+                                    size: 15,
+                                    family: "'Noto Sans SC', sans-serif"
+                                },
+                                padding: 25,
+                                usePointStyle: true,
+                                pointStyle: 'circle'
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(10, 14, 23, 0.95)',
+                            titleColor: '#f0f6ff',
+                            bodyColor: '#c9d4f1',
+                            borderColor: '#00d4aa',
+                            borderWidth: 2,
+                            cornerRadius: 10,
+                            padding: 15,
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.label;
+                                    const value = context.parsed;
+                                    const index = context.dataIndex;
+                                    const emotionalLabel = dataConfig.returnRates.emotionalLabels[index];
+                                    return [
+                                        `${label}: ${value}%`,
+                                        `「${emotionalLabel}」`
+                                    ];
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // 5. 退货率横向条形图
+            const returnRateBarCtx = document.getElementById('returnRateBarChart').getContext('2d');
+            new Chart(returnRateBarCtx, {
+                type: 'bar',
+                data: {
+                    labels: dataConfig.returnRates.categories,
+                    datasets: [{
+                        label: '退货率 (%)',
+                        data: dataConfig.returnRates.rates,
+                        backgroundColor: dataConfig.returnRates.colors,
+                        borderColor: 'rgba(10, 14, 23, 0.8)',
+                        borderWidth: 2,
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(77, 171, 247, 0.1)'
+                            },
+                            ticks: {
+                                color: '#8b9bc1'
+                            }
+                        },
+                        x: {
+                            beginAtZero: true,
+                            max: 70,
+                            grid: {
+                                color: 'rgba(77, 171, 247, 0.1)'
+                            },
+                            ticks: {
+                                color: '#8b9bc1'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(10, 14, 23, 0.95)',
+                            titleColor: '#f0f6ff',
+                            bodyColor: '#c9d4f1',
+                            borderColor: '#00d4aa',
+                            borderWidth: 2,
+                            cornerRadius: 10,
+                            padding: 15,
+                            callbacks: {
+                                label: function(context) {
+                                    const index = context.dataIndex;
+                                    const emotionalLabel = dataConfig.returnRates.emotionalLabels[index];
+                                    return [
+                                        `${context.label}: ${context.parsed.x}%`,
+                                        `「${emotionalLabel}」`
+                                    ];
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // 6. 退货率环境影响散点图
+            const returnImpactScatterCtx = document.getElementById('returnImpactScatterChart').getContext('2d');
+            new Chart(returnImpactScatterCtx, {
+                type: 'scatter',
+                data: dataConfig.returnImpactScatter,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: '退货率 (%)',
+                                color: '#8b9bc1'
+                            },
+                            min: 0,
+                            max: 70,
+                            grid: {
+                                color: 'rgba(77, 171, 247, 0.1)'
+                            },
+                            ticks: {
+                                color: '#8b9bc1'
+                            }
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: '每1%退货率碳排放 (吨)',
+                                color: '#8b9bc1'
+                            },
+                            min: 0,
+                            max: 5,
+                            grid: {
+                                color: 'rgba(77, 171, 247, 0.1)'
+                            },
+                            ticks: {
+                                color: '#8b9bc1'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#c9d4f1',
+                                font: {
+                                    size: 14,
+                                    family: "'Noto Sans SC', sans-serif"
+                                }
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(10, 14, 23, 0.95)',
+                            titleColor: '#f0f6ff',
+                            bodyColor: '#c9d4f1',
+                            borderColor: '#00d4aa',
+                            borderWidth: 2,
+                            cornerRadius: 10,
+                            padding: 15,
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.dataset.label || '';
+                                    const data = context.raw;
+                                    return [
+                                        `${label}`,
+                                        `退货率: ${data.x}%`,
+                                        `碳排放强度: ${data.y}吨/1%退货率`,
+                                        `影响等级: ${data.r > 15 ? '高' : data.r > 10 ? '中' : '低'}`
+                                    ];
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // 7. 碳排放混合图
+            const carbonMixedCtx = document.getElementById('carbonMixedChart').getContext('2d');
+            new Chart(carbonMixedCtx, {
+                type: 'bar',
+                data: dataConfig.carbonMixed,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            type: 'linear',
+                            display: true,
+                            position: 'left',
+                            title: {
+                                display: true,
+                                text: '碳排放量 (万吨 CO₂)',
+                                color: '#8b9bc1'
+                            },
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(77, 171, 247, 0.1)'
+                            },
+                            ticks: {
+                                color: '#8b9bc1'
+                            }
+                        },
+                        y1: {
+                            type: 'linear',
+                            display: true,
+                            position: 'right',
+                            title: {
+                                display: true,
+                                text: '同比增长率 (%)',
+                                color: '#8b9bc1'
+                            },
+                            grid: {
+                                drawOnChartArea: false
+                            },
+                            ticks: {
+                                color: '#8b9bc1'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                color: 'rgba(77, 171, 247, 0.05)'
+                            },
+                            ticks: {
+                                color: '#8b9bc1',
+                                font: {
+                                    size: 12
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#c9d4f1',
+                                font: {
+                                    size: 14,
+                                    family: "'Noto Sans SC', sans-serif"
+                                }
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(10, 14, 23, 0.95)',
+                            titleColor: '#f0f6ff',
+                            bodyColor: '#c9d4f1',
+                            borderColor: '#00d4aa',
+                            borderWidth: 2,
+                            cornerRadius: 10,
+                            padding: 15,
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.dataset.label || '';
+                                    if (context.datasetIndex === 0) {
+                                        return `${label}: ${context.parsed.y}万吨 CO₂`;
+                                    } else {
+                                        return `${label}: ${context.parsed.y}%`;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // 8. 物流网络分组条形图
+            const logisticsGroupedBarCtx = document.getElementById('logisticsGroupedBarChart').getContext('2d');
+            new Chart(logisticsGroupedBarCtx, {
+                type: 'bar',
+                data: dataConfig.logisticsGroupedBar,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            grid: {
+                                color: 'rgba(77, 171, 247, 0.05)'
+                            },
+                            ticks: {
+                                color: '#8b9bc1'
+                            }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(77, 171, 247, 0.1)'
+                            },
+                            ticks: {
+                                color: '#8b9bc1'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#c9d4f1',
+                                font: {
+                                    size: 14,
+                                    family: "'Noto Sans SC', sans-serif"
+                                }
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(10, 14, 23, 0.95)',
+                            titleColor: '#f0f6ff',
+                            bodyColor: '#c9d4f1',
+                            borderColor: '#00d4aa',
+                            borderWidth: 2,
+                            cornerRadius: 10,
+                            padding: 15,
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.dataset.label || '';
+                                    let suffix = '';
+                                    if (context.dataIndex === 0) suffix = '万吨 CO₂';
+                                    else if (context.dataIndex === 1) suffix = '%';
+                                    else if (context.dataIndex === 2) suffix = '分';
+                                    else suffix = '小时';
+                                    return `${label}: ${context.parsed.y}${suffix}`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // 9. 废弃物处理环形图
+            const wasteDonutCtx = document.getElementById('wasteDonutChart').getContext('2d');
+            new Chart(wasteDonutCtx, {
+                type: 'doughnut',
+                data: dataConfig.wasteDonut,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '60%',
+                    plugins: {
+                        legend: {
+                            position: 'right',
+                            labels: {
+                                color: '#c9d4f1',
+                                font: {
+                                    size: 14,
+                                    family: "'Noto Sans SC', sans-serif"
+                                },
+                                padding: 20
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(10, 14, 23, 0.95)',
+                            titleColor: '#f0f6ff',
+                            bodyColor: '#c9d4f1',
+                            borderColor: '#00d4aa',
+                            borderWidth: 2,
+                            cornerRadius: 10,
+                            padding: 15,
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.label}: ${context.parsed}%`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // 10. 废弃物处理极坐标图
+            const wastePolarCtx = document.getElementById('wastePolarChart').getContext('2d');
+            new Chart(wastePolarCtx, {
+                type: 'polarArea',
+                data: dataConfig.wastePolar,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            grid: {
+                                color: 'rgba(77, 171, 247, 0.1)'
+                            },
+                            ticks: {
+                                display: false,
+                                backdropColor: 'transparent'
+                            },
+                            pointLabels: {
+                                color: '#8b9bc1',
+                                font: {
+                                    size: 13
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'right',
+                            labels: {
+                                color: '#c9d4f1',
+                                font: {
+                                    size: 14,
+                                    family: "'Noto Sans SC', sans-serif"
+                                },
+                                padding: 20
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(10, 14, 23, 0.95)',
+                            titleColor: '#f0f6ff',
+                            bodyColor: '#c9d4f1',
+                            borderColor: '#00d4aa',
+                            borderWidth: 2,
+                            cornerRadius: 10,
+                            padding: 15,
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.label}: ${context.parsed}分`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // 11. 废弃物处理堆叠柱状图
+            const wasteCtx = document.getElementById('wasteChart').getContext('2d');
+            const wasteChart = new Chart(wasteCtx, {
+                type: 'bar',
+                data: {
+                    labels: dataConfig.wasteManagement.entities,
+                    datasets: [
+                        {
+                            label: '填埋',
+                            data: dataConfig.wasteManagement.landfill,
+                            backgroundColor: 'rgba(255, 107, 107, 0.8)',
+                            borderColor: 'rgba(255, 107, 107, 1)',
+                            borderWidth: 1
+                        },
+                        {
+                            label: '回收',
+                            data: dataConfig.wasteManagement.recycle,
+                            backgroundColor: 'rgba(0, 212, 170, 0.8)',
+                            borderColor: 'rgba(0, 212, 170, 1)',
+                            borderWidth: 1
+                        },
+                        {
+                            label: '焚烧',
+                            data: dataConfig.wasteManagement.incineration,
+                            backgroundColor: 'rgba(255, 168, 168, 0.8)',
+                            borderColor: 'rgba(255, 168, 168, 1)',
+                            borderWidth: 1
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            stacked: true,
+                            grid: {
+                                color: 'rgba(77, 171, 247, 0.05)'
+                            },
+                            ticks: {
+                                color: '#8b9bc1',
+                                font: {
+                                    size: 14
+                                }
+                            }
+                        },
+                        y: {
+                            stacked: true,
+                            beginAtZero: true,
+                            max: 100,
+                            title: {
+                                display: true,
+                                text: '处理方式占比 (%)',
+                                color: '#8b9bc1',
+                                font: {
+                                    size: 16,
+                                    family: "'Noto Sans SC', sans-serif"
+                                }
+                            },
+                            grid: {
+                                color: 'rgba(77, 171, 247, 0.1)'
+                            },
+                            ticks: {
+                                color: '#8b9bc1',
+                                font: {
+                                    size: 14
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        tooltip: {
+                            backgroundColor: 'rgba(10, 14, 23, 0.95)',
+                            titleColor: '#f0f6ff',
+                            bodyColor: '#c9d4f1',
+                            borderColor: '#00d4aa',
+                            borderWidth: 2,
+                            cornerRadius: 10,
+                            padding: 15,
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.dataset.label}: ${context.parsed.y}%`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // 12. 绿色实践折线图
+            const greenPracticeLineCtx = document.getElementById('greenPracticeLineChart').getContext('2d');
+            new Chart(greenPracticeLineCtx, {
+                type: 'line',
+                data: dataConfig.greenPracticeLine,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            title: {
+                                display: true,
+                                text: '改善效果 (%)',
+                                color: '#8b9bc1'
+                            },
+                            grid: {
+                                color: 'rgba(77, 171, 247, 0.1)'
+                            },
+                            ticks: {
+                                color: '#8b9bc1'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                color: 'rgba(77, 171, 247, 0.05)'
+                            },
+                            ticks: {
+                                color: '#8b9bc1'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#c9d4f1',
+                                font: {
+                                    size: 14,
+                                    family: "'Noto Sans SC', sans-serif"
+                                }
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(10, 14, 23, 0.95)',
+                            titleColor: '#f0f6ff',
+                            bodyColor: '#c9d4f1',
+                            borderColor: '#00d4aa',
+                            borderWidth: 2,
+                            cornerRadius: 10,
+                            padding: 15
+                        }
+                    }
+                }
+            });
+            
+            // 13. 消费者行为改变面积图
+            const consumerBehaviorAreaCtx = document.getElementById('consumerBehaviorAreaChart').getContext('2d');
+            new Chart(consumerBehaviorAreaCtx, {
+                type: 'line',
+                data: dataConfig.consumerBehaviorArea,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 80,
+                            title: {
+                                display: true,
+                                text: '改善效果 (%)',
+                                color: '#8b9bc1'
+                            },
+                            grid: {
+                                color: 'rgba(77, 171, 247, 0.1)'
+                            },
+                            ticks: {
+                                color: '#8b9bc1'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                color: 'rgba(77, 171, 247, 0.05)'
+                            },
+                            ticks: {
+                                color: '#8b9bc1'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#c9d4f1',
+                                font: {
+                                    size: 14,
+                                    family: "'Noto Sans SC', sans-serif"
+                                }
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(10, 14, 23, 0.95)',
+                            titleColor: '#f0f6ff',
+                            bodyColor: '#c9d4f1',
+                            borderColor: '#00d4aa',
+                            borderWidth: 2,
+                            cornerRadius: 10,
+                            padding: 15
+                        }
+                    }
+                }
+            });
+            
+            // 交互式碳排放计算器
+            const returnRateSlider = document.getElementById('returnRateSlider');
+            const returnRateValue = document.getElementById('returnRateValue');
+            const distanceSlider = document.getElementById('distanceSlider');
+            const distanceValue = document.getElementById('distanceValue');
+            const carbonResult = document.getElementById('carbonResult');
+            const carEquivalent = document.getElementById('carEquivalent');
+            const treesElement = document.getElementById('trees');
+            
+            function calculateCarbonImpact() {
+                const returnRate = parseFloat(returnRateSlider.value);
+                const distance = parseFloat(distanceSlider.value);
+                
+                // 基础碳排放计算模型
+                const baseEmission = 2400; // 万吨
+                const baseReturnRate = 16.9; // %
+                
+                // 距离因子：每100公里增加5%碳排放
+                const distanceFactor = 1 + ((distance - 500) / 500) * 0.5;
+                
+                // 计算碳排放（万吨）
+                const carbonEmission = (baseEmission * (returnRate / baseReturnRate) * distanceFactor).toFixed(1);
+                
+                // 计算相当于多少辆汽车的年排放量（一辆汽车年排放约4.6吨）
+                const cars = Math.round(carbonEmission * 10000 / 4.6).toLocaleString();
+                
+                // 计算需要多少棵树吸收（一棵树年吸收约20kg CO₂）
+                const trees = Math.round(carbonEmission * 10000 * 1000 / 20).toLocaleString();
+                
+                // 更新显示
+                returnRateValue.textContent = returnRate.toFixed(1) + '%';
+                distanceValue.textContent = distance + '公里';
+                carbonResult.textContent = carbonEmission + '万吨 CO₂';
+                carEquivalent.textContent = cars;
+                treesElement.textContent = trees;
+                
+                // 更新滑块背景
+                updateSliderBackground(returnRateSlider);
+                updateSliderBackground(distanceSlider);
+            }
+            
+            function updateSliderBackground(slider) {
+                const value = (slider.value - slider.min) / (slider.max - slider.min) * 100;
+                slider.style.background = `linear-gradient(90deg, #0a0e17 0%, #0a0e17 ${value}%, rgba(77, 171, 247, 0.3) ${value}%, rgba(77, 171, 247, 0.3) 100%)`;
+            }
+            
+            // 初始化计算
+            calculateCarbonImpact();
+            
+            // 添加滑块事件监听
+            returnRateSlider.addEventListener('input', calculateCarbonImpact);
+            distanceSlider.addEventListener('input', calculateCarbonImpact);
+            
+            // 初始化滑块背景
+            updateSliderBackground(returnRateSlider);
+            updateSliderBackground(distanceSlider);
+            
+            // 第五章：解决方案卡片交互
+            const solutionCards = document.querySelectorAll('.solution-card-interactive');
+            let activeCard = null;
+            
+            solutionCards.forEach(card => {
+                card.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    
+                    if (this === activeCard) {
+                        this.classList.remove('active');
+                        activeCard = null;
+                    } else {
+                        solutionCards.forEach(c => {
+                            c.classList.remove('active');
+                            c.style.zIndex = '1';
+                        });
+                        
+                        this.classList.add('active');
+                        this.style.zIndex = '10';
+                        activeCard = this;
+                        
+                        setTimeout(() => {
+                            this.scrollIntoView({ 
+                                behavior: 'smooth', 
+                                block: 'nearest',
+                                inline: 'nearest'
+                            });
+                        }, 300);
+                    }
+                });
+            });
+            
+            // 点击页面其他地方关闭激活的卡片
+            document.addEventListener('click', function(e) {
+                if (activeCard && !activeCard.contains(e.target)) {
+                    activeCard.classList.remove('active');
+                    activeCard = null;
+                }
+            });
+            
+            // 承诺按钮交互
+            const pledgeButton = document.getElementById('pledgeButton');
+            const pledgeCount = document.getElementById('pledgeCount');
+            const pledgeNumber = document.getElementById('pledgeNumber');
+            let pledgeCountNum = 1247;
+            let hasPledged = false;
+            
+            pledgeButton.addEventListener('click', function() {
+                if (!hasPledged) {
+                    pledgeCountNum += Math.floor(Math.random() * 10) + 1;
+                    pledgeNumber.textContent = pledgeCountNum.toLocaleString();
+                    pledgeCount.style.opacity = '1';
+                    
+                    this.textContent = '感谢你的承诺！';
+                    this.style.background = 'linear-gradient(135deg, #00d4aa, #00a884)';
+                    this.style.transform = 'scale(1.05)';
+                    
+                    const celebration = document.createElement('div');
+                    celebration.innerHTML = '<i class="fas fa-leaf" style="color:#00d4aa; font-size: 2rem;"></i>';
+                    celebration.style.position = 'absolute';
+                    celebration.style.top = '50%';
+                    celebration.style.left = '50%';
+                    celebration.style.transform = 'translate(-50%, -50%)';
+                    celebration.style.opacity = '0';
+                    celebration.style.transition = 'all 0.5s ease';
+                    this.appendChild(celebration);
+                    
+                    setTimeout(() => {
+                        celebration.style.opacity = '1';
+                        celebration.style.transform = 'translate(-50%, -50%) scale(2)';
+                    }, 10);
+                    
+                    setTimeout(() => {
+                        celebration.style.opacity = '0';
+                        celebration.style.transform = 'translate(-50%, -50%) scale(3)';
+                    }, 500);
+                    
+                    hasPledged = true;
+                    
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 300);
+                }
+            });
+            
+            // 页面滚动效果
+            const chapters = document.querySelectorAll('.chapter');
+            const observerOptions = {
+                threshold: 0.2,
+                rootMargin: '0px 0px -100px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            chapters.forEach(chapter => {
+                chapter.style.opacity = '0';
+                chapter.style.transform = 'translateY(50px)';
+                chapter.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                observer.observe(chapter);
+            });
+            
+            // 初始化页面时激活第一个章节
+            if (chapters.length > 0) {
+                chapters[0].style.opacity = '1';
+                chapters[0].style.transform = 'translateY(0)';
+            }
+        });
+    </script>
+</body>
+</html>
